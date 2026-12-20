@@ -9,7 +9,7 @@ name = os.listdir("/input")[0]
 with open("/input/" + name, "rb") as f:
     data = f.read()
 
-total = sum(x * x for x in map(int, data.split()) if x % 2 == 0)
+total = sum(x * x for x in map(int, data.split()) if not x & 1)
 
 os.makedirs("/output", exist_ok=True)
 with open("/output/" + name[:-3] + ".out", "w") as f:
